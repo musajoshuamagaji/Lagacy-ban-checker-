@@ -26,11 +26,16 @@ module.exports = async (req, res) => {
       headers: { 'Content-Type': 'application/json', [cfg.authHeader]: cfg.authPrefix + key },
       body: cfg.method === 'GET' ? undefined : JSON.stringify(body)
     });
-    const data = await r.json();
+    const text = await r.text();
+    let data;
+    try { data = JSON.parse(text); } catch (_) {
+      return res.status(502).json({ error: 'API sent a non-JSON reply (HTTP ' + r.status + '). Check BARON_API_URL.' });
+    }
     if (!r.ok) return res.status(502).json({ error: (data && data.detail) || 'The API returned an error.' });
     const banned = !!cfg.isBanned(data);
     res.status(200).json({ banned, message: banned ? cfg.messages.banned : cfg.messages.notBanned });
   } catch (e) {
-    res.status(502).json({ error: 'Could not reach the API. Try again.' });
+    const why = (e && e.cause && (e.cause.code || e.cause.message)) || (e && e.message) || 'unknown';
+    res.status(502).json({ error: 'Could not reach the API: ' + why });
   }
 };
