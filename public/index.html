@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>LEGACY Ban Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="splash" class="screen active">
+  <img src="splash.jpg" alt="" class="splash-img">
+  <h1 class="brand">☠️ LEGACY</h1>
+  <p class="sub">HE IS 𝗟Ξ𝗚𝗔𝗖𝗬 亗</p>
+</section>
+
+<main id="app" class="screen">
+  <header>
+    <h2>☠️ LEGACY 亗</h2>
+    <p>Ban checker</p>
+  </header>
+
+  <form id="form" autocomplete="off">
+    <select id="country" aria-label="Country"></select>
+    <div class="phone">
+      <span class="code">+<b id="dial">242</b></span>
+      <input id="number" type="tel" inputmode="numeric" placeholder="Phone number" aria-label="Phone number" required>
+    </div>
+    <button id="go" type="submit">Check number</button>
+  </form>
+  <p id="error" role="alert"></p>
+</main>
+
+<section id="checking" class="screen">
+  <div class="skull">☠️</div>
+  <div class="bar"><i></i></div>
+  <p id="steps">Connecting…</p>
+</section>
+
+<section id="result" class="screen">
+  <div id="icon"></div>
+  <p id="msg"></p>
+  <button id="again" type="button">Check another</button>
+</section>
+
+<script src="countries.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
