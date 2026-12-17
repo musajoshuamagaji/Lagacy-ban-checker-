@@ -10,8 +10,7 @@ module.exports = {
   // Adjust the field name to what the docs return.
   isBanned: (data) => data.banned === true,
   messages: {
-    banned:    '☠️ ANOTHER SOUL CLAIM BY HE IS LEGACY 
-YOU CAN'T ESCAPE ME NO PEACE FOR THE WEAKS😂',
+    banned:    '☠️ ANOTHER SOUL CLAIM BY HE IS LEGACY😂',
     notBanned: 'SOUL STILL WONDERING ABOUT LET CALIM IT👻'
   }
 };
