@@ -11,6 +11,6 @@ module.exports = {
   isBanned: (data) => data.banned === true,
   messages: {
     banned:    '☠️ ANOTHER SOUL CLAIM BY HE IS LEGACY😂',
-    notBanned: 'SOUL STILL WONDERING ABOUT LET CALIM IT👻'
+    notBanned: 'SOUL STILL WONDERING ABOUT LET CLAIM IT👻'
   }
 };
